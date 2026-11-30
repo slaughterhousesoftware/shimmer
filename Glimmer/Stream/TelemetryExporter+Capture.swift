@@ -155,7 +155,7 @@ extension TelemetryExporter {
 
         // StatsCollector tracks an EMA of decode wall-clock, not a per-frame
         // histogram. Surface the raw EMA only - the true tail (p95/max) lives in
-        // the glimmer_decode_time_p_ms / _idr_ms histograms, not a multiple of it.
+        // the shimmer_decode_time_p_ms / _idr_ms histograms, not a multiple of it.
         snap.decodeEmaMs = stats.avgDecodeTimeMs
 
         snap.presentCadenceErrorMs = stats.avgPresentCadenceErrorMs

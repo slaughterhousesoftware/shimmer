@@ -107,7 +107,7 @@ final class HostRouteMonitor {
     /// quick host switch can't paint the old host's route onto the new chip.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private let queue = DispatchQueue(
-        label: "io.ugfugl.Glimmer.ui.hostRoute", qos: .utility)
+        label: "com.kevinbpatel.shimmer.ui.hostRoute", qos: .utility)
 
     /// Point the monitor at a new destination (nil tears down to `.unknown`).
     /// Cancels any previous socket first; NWConnection releases its handlers

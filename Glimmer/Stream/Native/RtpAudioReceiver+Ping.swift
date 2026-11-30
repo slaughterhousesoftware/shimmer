@@ -51,7 +51,7 @@ extension RtpAudioReceiver {
                 Thread.sleep(forTimeInterval: Self.steadyIntervalSec)
             }
         }
-        thread.name = "Glimmer.audioPing"
+        thread.name = "Shimmer.audioPing"
         thread.qualityOfService = .userInitiated
         pingThread = thread
         thread.start()

@@ -72,7 +72,7 @@ notarized Release build, installed and relaunched - same signing path as
 Useful log tails:
 
 ```bash
-log stream --predicate 'subsystem == "io.ugfugl.Glimmer"' --level info
+log stream --predicate 'subsystem == "com.kevinbpatel.shimmer"' --level info
 ```
 
 See [PROFILING.md](PROFILING.md) for per-category predicates.
@@ -115,7 +115,7 @@ Unregistering does **not** retract the privacy grants. Only this does, and only
 the user can run it:
 
 ```bash
-sudo tccutil reset All io.ugfugl.Glimmer
+sudo tccutil reset All com.kevinbpatel.shimmer
 ```
 
 `tccutil reset LocalNetwork <bundle-id>` is rejected - `LocalNetwork` is not a
@@ -311,7 +311,7 @@ the comment at `StreamBridgeContext.eventContinuation` (in
 
 `Logger` from `os`, never `print`, never `os_log`.
 
-- Subsystem: **`io.ugfugl.Glimmer`** (capital G). Every `Logger` in the app uses
+- Subsystem: **`com.kevinbpatel.shimmer`**. Every `Logger` in the app uses
   this string; no `.Stream` suffix on the subsystem.
 - Category: per-file, dotted form `Stream.<Area>` for streaming-engine files.
   The current list is in [PROFILING.md](PROFILING.md#unified-log); add to it

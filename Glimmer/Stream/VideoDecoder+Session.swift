@@ -73,7 +73,7 @@ extension VideoDecoder {
 
         // HW decoder bring-up can't run until the first SPS/PPS, so this create
         // lands on the critical first-frame leg. Measure it: a signpost interval
-        // for Instruments + a wall-clock ms gauge (glimmer_vt_session_create_ms).
+        // for Instruments + a wall-clock ms gauge (shimmer_vt_session_create_ms).
         let createSignpostState = OSSignposter.decode.beginInterval("VTSessionCreate")
         let createStart = CFAbsoluteTimeGetCurrent()
         var sessionOut: VTDecompressionSession?

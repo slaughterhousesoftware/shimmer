@@ -96,7 +96,7 @@ struct DualSenseOutputState: Equatable, Sendable {
 final class DualSenseHID: @unchecked Sendable {
     static let shared = DualSenseHID()
 
-    let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "DualSenseHID")
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "DualSenseHID")
     /// Replaced when an open fails: a manager whose connection to the HID
     /// service went bad (open rc 0x10000003, then 0xe00002c2 on every later
     /// open - seen on the MacBook 2026-11-16) never recovers, which left every
@@ -178,7 +178,7 @@ final class DualSenseHID: @unchecked Sendable {
     /// callbacks fire on the enet receive thread; we hop here so a SetReport
     /// (which can block briefly) never stalls the control channel's ACK path,
     /// the same off-thread discipline ControllerHaptics uses for rumble.
-    let writeQueue = DispatchQueue(label: "io.ugfugl.Glimmer.dualsense-hid-write",
+    let writeQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.dualsense-hid-write",
                                            qos: .userInitiated)
 
     /// Called on the main queue whenever the decoded buttons change - lets the

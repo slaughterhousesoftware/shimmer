@@ -8,8 +8,9 @@ import os.log
 enum ContainerMigration {
 
     static let didMigrateKey = "didMigrateFromContainer"
+    /// Glimmer's old sandbox container: the legacy source this copies from.
     private static let bundleID = "io.ugfugl.Glimmer"
-    private static let log = Logger(subsystem: bundleID, category: "ContainerMigration")
+    private static let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "ContainerMigration")
 
     /// Run the migration if it hasn't run yet. Idempotent and a no-op when the
     /// old container is absent (fresh installs, already-migrated users).

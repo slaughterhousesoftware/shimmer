@@ -158,7 +158,7 @@ final class StreamInputView: NSView {
         // with timestamps spell out what was typed just as well. The
         // modifier mask is enough to fingerprint event delivery.
         let modsHex = String(event.modifierFlags.rawValue, radix: 16)
-        Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Input")
+        Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Input")
             .debug("StreamInputView.keyDown keyCode=\(event.keyCode, privacy: .private) mods=0x\(modsHex, privacy: .public)")
         // The delegate returns `true` when it consumed the event (forwarded
         // to the host, or handled it locally as the quit hotkey). It returns
@@ -183,7 +183,7 @@ final class StreamInputView: NSView {
 
     override func flagsChanged(with event: NSEvent) {
         let modsHex = String(event.modifierFlags.rawValue, radix: 16)
-        Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Input")
+        Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Input")
             .info("StreamInputView.flagsChanged keyCode=\(event.keyCode, privacy: .private) mods=0x\(modsHex, privacy: .public)")
         delegate?.streamView(self, handleFlagsChanged: event)
     }

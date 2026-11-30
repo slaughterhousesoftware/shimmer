@@ -10,7 +10,7 @@
 //  +RenderAudio / +RenderSystem / +RenderP2.swift (pure moves - they append to
 //  the same builder).
 //
-//  PROMETHEUS NAMING: every metric is `glimmer_<area>_<name>`; gauges carry no
+//  PROMETHEUS NAMING: every metric is `shimmer_<area>_<name>`; gauges carry no
 //  suffix, monotonic counters end `_total` (Prometheus convention). The shared
 //  label set is `{session="<id>",client="<mac code>",host="<pc code>"}`: the
 //  codes split a multi-Mac, multi-PC capture without naming either machine.
@@ -69,7 +69,7 @@ enum TelemetryRenderer {
     static func prometheus(_ snap: TelemetrySnapshot, extras: TelemetrySnapshot.Extras) -> String {
         var builder = PromBuilder(session: snap.sessionId, host: snap.serverName)
         promBuildInfo(&builder, snap)
-        builder.emit("glimmer_session_uptime_seconds",
+        builder.emit("shimmer_session_uptime_seconds",
                      "Seconds since stream connect (INITIAL-CONNECTION phase visible).",
                      snap.sinceConnectSeconds)
         promFrames(&builder, snap)
@@ -165,7 +165,7 @@ enum TelemetryRenderer {
 
         /// Emit a Prometheus INFO metric: a constant-1 gauge whose value carries
         /// in its LABELS (the standard `_info` pattern - e.g.
-        /// `glimmer_build_info{commit="...",date="..."} 1`). Used for build
+        /// `shimmer_build_info{commit="...",date="..."} 1`). Used for build
         /// attribution so a scrape ties every series to a build.
         mutating func emitInfo(_ name: String, _ help: String, labels infoLabels: [(String, String)]) {
             out += "# HELP \(name) \(help)\n# TYPE \(name) gauge\n"

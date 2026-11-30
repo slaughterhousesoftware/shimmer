@@ -27,7 +27,7 @@ you to drive Glimmer against your own Sunshine.
 1. **Hotkey PiP.** In-stream, press **⌃⌥P**. The fullscreen window should hand
    off to the floating macOS PiP window (draggable to any corner, on top of
    other apps). Video keeps moving.
-2. **Latency / pacer binding.** In `~/Library/Logs/Glimmer/glimmer-*.log`, at
+2. **Latency / pacer binding.** In `~/Library/Logs/Glimmer/shimmer-*.log`, at
    PiP entry you should see `FramePacer link installed ... bound=screen` and NOT
    see `PacerLinkRebuild` or `PacerReenabled` in the following few seconds.
    Those rebuild/give-up lines would mean the screen link isn't ticking and the

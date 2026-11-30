@@ -34,7 +34,7 @@ import Network
 import AppKit
 import os
 public actor StreamSession {
-    let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Session")
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Session")
 
     /// UserDefaults flag: has the one-time "press <chord> to leave" in-stream
     /// toast been shown? Set true the first time it appears so it's truly once-ever.

@@ -16,7 +16,7 @@ struct DiscoveryServiceSet {
 
 public actor HostDiscovery {
     public static let shared = HostDiscovery()
-    private let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Discovery")
+    private let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Discovery")
     private var browsers: [NWBrowser] = []
     private var resultsContinuation: AsyncStream<[Discovered]>.Continuation?
     private var seen: [String: Discovered] = [:]

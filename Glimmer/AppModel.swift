@@ -36,7 +36,7 @@ import os.log
 final class AppModel {
 
     @ObservationIgnored let log = Logger(
-        subsystem: "io.ugfugl.Glimmer", category: "AppModel")
+        subsystem: "com.kevinbpatel.shimmer", category: "AppModel")
 
     /// True only while `init()` restores persisted settings.
     ///

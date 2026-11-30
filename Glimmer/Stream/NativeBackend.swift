@@ -27,7 +27,7 @@ import Network
 import os
 
 public final class NativeBackend: StreamingBackend, @unchecked Sendable {
-    let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.NativeBackend")
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.NativeBackend")
     static let logCategory = "NativeConnection"
 
     let stateLock = NSLock()
@@ -190,7 +190,7 @@ public final class NativeBackend: StreamingBackend, @unchecked Sendable {
             completion(resultBox.get().map { Self.mapToStreamError($0) })
         }
         bridgeThread.qualityOfService = .userInitiated
-        bridgeThread.name = "Glimmer.nativeConnect"
+        bridgeThread.name = "Shimmer.nativeConnect"
         bridgeThread.start()
     }
 

@@ -71,7 +71,7 @@ final class InputBatcher: @unchecked Sendable {
     // QoS .userInteractive so the merge/flush context isn't a default-QoS queue
     // starved behind high-QoS main-thread UI/input - it carries latency-sensitive
     // input toward the wire.
-    private let queue = DispatchQueue(label: "io.ugfugl.Glimmer.inputBatcher", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "com.kevinbpatel.shimmer.inputBatcher", qos: .userInteractive)
     private var timer: DispatchSourceTimer?
 
     // MARK: Merge state (only ever touched on `queue`)

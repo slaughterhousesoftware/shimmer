@@ -44,7 +44,7 @@ import IOKit.ps
 /// class INTENT (the P-vs-E tier the scheduler honours); `name` is our own thread
 /// label so the hot line is self-describing.
 struct ThreadResourceSample: Sendable {
-    /// Our thread name (e.g. "Glimmer.enetControl") or, for an unnamed
+    /// Our thread name (e.g. "Shimmer.enetControl") or, for an unnamed
     /// dispatch-queue worker, the queue label the OS exposes. Empty if neither is
     /// available - then `tid` disambiguates.
     var name: String
@@ -167,7 +167,7 @@ enum ResourceTelemetry {
             guard let sample = sampleOne(thread: threads[index]) else { continue }
             // Keep a thread if it's drawing measurable CPU, OR it's one of our
             // named hot-path threads (so its QoS stays auditable even when idle).
-            let named = sample.name.hasPrefix("io.ugfugl.Glimmer") || sample.name.hasPrefix("Glimmer.")
+            let named = sample.name.hasPrefix("com.kevinbpatel.shimmer") || sample.name.hasPrefix("Shimmer.")
             guard sample.cpuPercent >= cpuFloorPercent || named else { continue }
             if sample.name.isEmpty {
                 unnamedCpu += sample.cpuPercent
@@ -316,9 +316,9 @@ enum QoSAudit {
     /// NOT DispatchQueue labels (which don't surface as pthread names; the old
     /// queue-label list matched zero threads and deadened the audit).
     static let expectedHotPathLabels = [
-        "Glimmer.videoRecv",
-        "Glimmer.audioRecv",
-        "Glimmer.enetControl"]
+        "Shimmer.videoRecv",
+        "Shimmer.audioRecv",
+        "Shimmer.enetControl"]
 
     /// Run the audit over a sample and log the result once. Reports the high-QoS
     /// confirmation for the hot-path threads it can see, and warns for any thread

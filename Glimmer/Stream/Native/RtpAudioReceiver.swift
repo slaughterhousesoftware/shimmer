@@ -121,7 +121,7 @@ final class RtpAudioReceiver: @unchecked Sendable {
     /// in bursts - draining the playout cushion (audible gap), then slamming the
     /// catch-up clump into the playout trim gates (audible crackle).
     let recvQueue = DispatchQueue(
-        label: "io.ugfugl.Glimmer.audiortp", qos: .userInteractive)
+        label: "com.kevinbpatel.shimmer.audiortp", qos: .userInteractive)
     /// Unconnected bound UDP socket fd (bind wildcard ephemeral; PC address, any port).
     var fd: Int32 = -1
     /// Precomputed destination (host:audioPort) for the ping sendto.

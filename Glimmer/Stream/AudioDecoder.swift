@@ -24,7 +24,7 @@ public final class AudioDecoder: @unchecked Sendable {
     // The opus + AVAudioEngine CORE state. Non-private (default internal): the
     // lifecycle/recovery and decode extensions above own every path that touches
     // it, and stored properties can't live in extensions.
-    let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Audio")
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Audio")
 
     /// Serializes the opus decoder + AVAudioEngine lifecycle against the
     /// per-sample decode path. `decodeAndPlay` runs on the native audio
@@ -54,7 +54,7 @@ public final class AudioDecoder: @unchecked Sendable {
     /// AVAudio's engine lock) OFF the completion handler, which holds the messenger
     /// lock and would deadlock against teardown's `playerNode.stop()`. Non-private:
     /// `applyVarispeedRate` (the resampler extension) writes through it.
-    let varispeedRateQueue = DispatchQueue(label: "io.ugfugl.Glimmer.audio.varispeed-rate")
+    let varispeedRateQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.audio.varispeed-rate")
     /// The stream's output volume (0...1), applied to `mainMixerNode.outputVolume`.
     ///
     /// The MIXER's output, not `playerNode.volume`. Both work - measured
@@ -203,7 +203,7 @@ public final class AudioDecoder: @unchecked Sendable {
     /// `isShutdown`; this flag is its only honest view of teardown. Guarded by
     /// `audioMeterLock`.
     var meterShutdown = false
-    /// Mirror of `engine.isRunning` for the `glimmer_audio_engine_running` gauge,
+    /// Mirror of `engine.isRunning` for the `shimmer_audio_engine_running` gauge,
     /// set under `audioMeterLock` at engine start (initDecoderCore) and cleared in
     /// shutdown() - so the meter thread reads engine state without touching AVAudio
     /// off-thread. Proves "packets arriving but playout dead" at a glance.
@@ -488,7 +488,7 @@ public final class AudioDecoder: @unchecked Sendable {
     /// removed at shutdown); the block body touches only `audioMeterLock` state
     /// and Diag, so it can never contend the decode/teardown path.
     var routeListenerBlock: AudioObjectPropertyListenerBlock?
-    let routeListenerQueue = DispatchQueue(label: "io.ugfugl.Glimmer.audio.route", qos: .utility)
+    let routeListenerQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.audio.route", qos: .utility)
     /// Bounded retry counter for an engine restart that threw because the new
     /// output device wasn't ready that instant (route handoff). stateLock-guarded.
     /// Non-private with its ceiling: the retry ladder lives in

@@ -59,7 +59,7 @@ final class XMLTreeBuilder: NSObject, XMLParserDelegate {
         guard parser.parse() else {
             throw builder.parseError
                 ?? parser.parserError
-                ?? NSError(domain: "Glimmer.XML", code: -1)
+                ?? NSError(domain: "Shimmer.XML", code: -1)
         }
 
         // Wrap whatever we got into a synthetic document node so callers can
@@ -68,7 +68,7 @@ final class XMLTreeBuilder: NSObject, XMLParserDelegate {
         if let root = builder.rootNode {
             return XMLNode(name: "#document", children: [root])
         }
-        throw NSError(domain: "Glimmer.XML", code: -2,
+        throw NSError(domain: "Shimmer.XML", code: -2,
                       userInfo: [NSLocalizedDescriptionKey: "Empty XML document"])
     }
 

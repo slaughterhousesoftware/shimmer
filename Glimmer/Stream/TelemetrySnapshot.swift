@@ -32,7 +32,7 @@ struct TelemetrySnapshot: Sendable {
     var renderedFps: Double?
 
     // decode time: EMA of decode wall-clock (StatsCollector tracks no per-frame
-    // histogram). True quantiles live in glimmer_decode_time_p_ms / _idr_ms.
+    // histogram). True quantiles live in shimmer_decode_time_p_ms / _idr_ms.
     var decodeEmaMs: Double?
 
     // present cadence
@@ -344,7 +344,7 @@ struct TelemetrySnapshot: Sendable {
     var disconnectReason: DisconnectReason = .none
     /// PROCESS-GLOBAL per-reason disconnect totals (label, total), monotonic and
     /// surviving session resets - so a scrape catches the reason the <1ms exporter
-    /// teardown would otherwise hide. Emitted as `glimmer_disconnect_total{reason}`.
+    /// teardown would otherwise hide. Emitted as `shimmer_disconnect_total{reason}`.
     var disconnectByReason: [(label: String, total: UInt64)] = []
     /// IDR/RFI round-trip: request/matched counts + the most-recent measured RTT.
     /// The full distribution rides `latencyHistograms.idrRoundTrip`.

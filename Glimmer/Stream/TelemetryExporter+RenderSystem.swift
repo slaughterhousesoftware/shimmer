@@ -19,21 +19,21 @@ extension TelemetryRenderer {
     static func promProcess(
         _ builder: inout PromBuilder, _ snap: TelemetrySnapshot, _ extras: TelemetrySnapshot.Extras
     ) {
-        builder.emit("glimmer_input_events_per_second", "Input events submitted per second.",
+        builder.emit("shimmer_input_events_per_second", "Input events submitted per second.",
                      snap.inputEventsPerSecond)
-        builder.emit("glimmer_input_flush_per_second", "Input batcher flushes per second.",
+        builder.emit("shimmer_input_flush_per_second", "Input batcher flushes per second.",
                      snap.inputFlushPerSecond)
-        builder.emitCounter("glimmer_input_idle_to_active_total",
+        builder.emitCounter("shimmer_input_idle_to_active_total",
                             "Idle→active input transitions (resume-after-idle marker).",
                             snap.inputIdleToActiveTotal)
-        builder.emit("glimmer_input_since_last_ms",
+        builder.emit("shimmer_input_since_last_ms",
                      "Milliseconds since the last input event.", snap.timeSinceLastInputMs)
         // Client-side input latency: queue→wire age of merged input on the batcher
         // (oldest unflushed entry → flush). The local half of the input path,
         // independent of host/present clock.
         if let inputLocal = snap.inputLocalLatency {
             builder.emitHistogram(
-                "glimmer_latency_input_local_ms",
+                "shimmer_latency_input_local_ms",
                 "Client input queue→wire age histogram (batcher enqueue→flush), ms.",
                 stage: inputLocal)
         }
@@ -42,18 +42,18 @@ extension TelemetryRenderer {
         // histogram above can't see (it starts at enqueue).
         if let inputDeliver = snap.inputDeliverLatency {
             builder.emitHistogram(
-                "glimmer_latency_input_deliver_ms",
+                "shimmer_latency_input_deliver_ms",
                 "Client input deliver→enqueue age histogram (controller handler entry → "
                 + "batcher slot stamp), ms.",
                 stage: inputDeliver)
         }
         if let onBattery = snap.onBattery {
-            builder.emit("glimmer_on_battery",
+            builder.emit("shimmer_on_battery",
                          "1 while the providing power source is the internal battery.",
                          onBattery ? 1 : 0)
         }
         if let lowPower = snap.lowPowerMode {
-            builder.emit("glimmer_low_power_mode",
+            builder.emit("shimmer_low_power_mode",
                          "1 while macOS Low Power Mode is enabled.",
                          lowPower ? 1 : 0)
         }
@@ -62,43 +62,43 @@ extension TelemetryRenderer {
         // so a drag-specific band tune needs this split). Units are counts/sec
         // and gain multipliers - not ms; the histogram bucketing is unit-agnostic.
         if let stage = snap.cruiseVelocityMove {
-            builder.emitHistogram("glimmer_cruise_velocity_move",
+            builder.emitHistogram("shimmer_cruise_velocity_move",
                                   "Mouse batch velocity (counts/sec), free motion.", stage: stage)
         }
         if let stage = snap.cruiseVelocityDrag {
-            builder.emitHistogram("glimmer_cruise_velocity_drag",
+            builder.emitHistogram("shimmer_cruise_velocity_drag",
                                   "Mouse batch velocity (counts/sec), button-held drags.", stage: stage)
         }
         if let stage = snap.cruiseGainMove {
-            builder.emitHistogram("glimmer_cruise_gain_move",
+            builder.emitHistogram("shimmer_cruise_gain_move",
                                   "Applied Cruise gain per boosted batch, free motion.", stage: stage)
         }
         if let stage = snap.cruiseGainDrag {
-            builder.emitHistogram("glimmer_cruise_gain_drag",
+            builder.emitHistogram("shimmer_cruise_gain_drag",
                                   "Applied Cruise gain per boosted batch, button-held drags.", stage: stage)
         }
         // Input flush ticks skipped by backpressure, split by which signal fired
         // (the input p99 tail attribution).
-        builder.emitCounter("glimmer_input_flush_backpressure_skips_total",
+        builder.emitCounter("shimmer_input_flush_backpressure_skips_total",
                             "Input flush ticks skipped: local outbound send backlog over cap.",
                             snap.inputFlushSendBackloggedSkipTotal)
-        builder.emitCounter("glimmer_input_flush_backpressure_reliable_skips_total",
+        builder.emitCounter("shimmer_input_flush_backpressure_reliable_skips_total",
                             "Input flush ticks skipped: host reliable-ACK backlog over cap.",
                             snap.inputFlushReliableBackloggedSkipTotal)
         // Host rumble dispatched to pad actuators - same Extras sample as the
         // NDJSON rumble fields, riding the input family it correlates with.
-        builder.emitCounter("glimmer_rumble_events_total",
+        builder.emitCounter("shimmer_rumble_events_total",
                             "Host rumble events received at protocol dispatch (pre-guard).",
                             extras.rumbleEventTotal)
-        builder.emit("glimmer_rumble_events_per_second",
+        builder.emit("shimmer_rumble_events_per_second",
                      "Host rumble events dispatched per second (~135/s during active rumble).",
                      extras.rumbleEventsPerSecond)
-        builder.emitCounter("glimmer_rumble_dropped_invalid_total",
+        builder.emitCounter("shimmer_rumble_dropped_invalid_total",
                             "Host rumble events dropped invalid (truncated / slot out of range).",
                             extras.rumbleDroppedInvalidTotal)
-        builder.emit("glimmer_process_cpu_percent", "Process CPU usage, percent of one core.",
+        builder.emit("shimmer_process_cpu_percent", "Process CPU usage, percent of one core.",
                      snap.processCpuPercent)
-        builder.emit("glimmer_process_thread_count", "Live thread count.", snap.threadCount.map(Double.init))
+        builder.emit("shimmer_process_thread_count", "Live thread count.", snap.threadCount.map(Double.init))
     }
 
     /// P1 RESOURCE (the P-vs-E-core visibility signal). Three families:
@@ -114,33 +114,33 @@ extension TelemetryRenderer {
                 // "this thread's CPU%" with "its QoS tier" on one series.
                 let labels = [("thread", resource.threadLabel(thread)),
                               ("qos", thread.qosLabel)]
-                builder.emitLabeled("glimmer_thread_cpu_percent",
+                builder.emitLabeled("shimmer_thread_cpu_percent",
                                     "Per-thread CPU usage, percent of one core (hot-thread view).",
                                     thread.cpuPercent, labels: labels)
-                builder.emitLabeled("glimmer_thread_qos",
+                builder.emitLabeled("shimmer_thread_qos",
                                     "Per-thread QoS class ordinal (33 userInteractive ... 9 background) "
                                     + "- the P-core-tier intent.",
                                     Double(thread.qos), labels: labels)
             }
-            builder.emit("glimmer_process_phys_footprint_bytes",
+            builder.emit("shimmer_process_phys_footprint_bytes",
                          "Process physical memory footprint, bytes (task_vm_info.phys_footprint, "
                          + "or resident_size when phys_footprint is unreported).",
                          resource.physFootprintBytes.map { Double($0) })
             if let onBattery = resource.onBattery {
-                builder.emit("glimmer_power_on_battery",
+                builder.emit("shimmer_power_on_battery",
                              "1 if the Mac is running on battery (unplugged), else 0.",
                              onBattery ? 1 : 0)
             }
             if let charging = resource.batteryCharging {
-                builder.emit("glimmer_power_battery_charging",
+                builder.emit("shimmer_power_battery_charging",
                              "1 if the battery is charging, else 0.", charging ? 1 : 0)
             }
         }
         if let cluster = snap.clusterResidency {
-            builder.emit("glimmer_soc_ecluster_active_residency",
+            builder.emit("shimmer_soc_ecluster_active_residency",
                          "E-cluster (efficiency cores) active residency this window, 0..1 (IOReport).",
                          cluster.eClusterActive)
-            builder.emit("glimmer_soc_pcluster_active_residency",
+            builder.emit("shimmer_soc_pcluster_active_residency",
                          "P-cluster (performance cores) active residency this window, 0..1 (IOReport) "
                          + "- the SoC-side confirmation the hot path is on the fast cores.",
                          cluster.pClusterActive)
@@ -150,11 +150,11 @@ extension TelemetryRenderer {
             // corrupt its baselines. Each gauge degrades to nil independently
             // (group unavailable / first-tick baseline) and `emit` then omits
             // the family - the sampler's fail-quiet design, absent ≠ 0.
-            builder.emit("glimmer_package_power_w",
+            builder.emit("shimmer_package_power_w",
                          "SoC package power this window, watts - IOReport Energy Model "
                          + "CPU+GPU+ANE rails (powermetrics' Combined Power).",
                          cluster.packagePowerW)
-            builder.emit("glimmer_gpu_residency_percent",
+            builder.emit("shimmer_gpu_residency_percent",
                          "GPU active residency this window, 0..100 (IOReport GPU Stats: non-OFF "
                          + "share of the GPUPH states) - PERCENT, unlike the 0..1 cluster gauges.",
                          cluster.gpuResidencyPercent)
@@ -163,21 +163,21 @@ extension TelemetryRenderer {
 
     /// Thermal + power state - catches throttling that correlates with a spike.
     static func promThermal(_ builder: inout PromBuilder, _ snap: TelemetrySnapshot) {
-        builder.emit("glimmer_thermal_state",
+        builder.emit("shimmer_thermal_state",
                      "ProcessInfo thermal state ordinal (0 nominal ... 3 critical).",
                      snap.thermalState.map(Double.init))
         if let lowPower = snap.lowPowerModeEnabled {
-            builder.emit("glimmer_low_power_mode", "1 if Low Power Mode is enabled, else 0.",
+            builder.emit("shimmer_low_power_mode", "1 if Low Power Mode is enabled, else 0.",
                          lowPower ? 1 : 0)
         }
     }
 
-    /// Build attribution (signal 5a): `glimmer_build_info{commit,date} 1` so every
+    /// Build attribution (signal 5a): `shimmer_build_info{commit,date} 1` so every
     /// scrape ties its series to a specific build (regression tracking).
     static func promBuildInfo(_ builder: inout PromBuilder, _ snap: TelemetrySnapshot) {
         guard !snap.buildCommit.isEmpty else { return }
         builder.emitInfo(
-            "glimmer_build_info",
+            "shimmer_build_info",
             "Build attribution - commit SHA + build date (value is always 1).",
             labels: [("commit", snap.buildCommit), ("date", snap.buildDate)])
     }

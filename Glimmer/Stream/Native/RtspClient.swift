@@ -313,7 +313,7 @@ final class RtspClient: @unchecked Sendable {
         let connection = NWConnection(host: host, port: nwPort, using: params)
         setActiveConnection(connection)
         defer { setActiveConnection(nil) }
-        let queue = DispatchQueue(label: "io.ugfugl.Glimmer.rtsp")
+        let queue = DispatchQueue(label: "com.kevinbpatel.shimmer.rtsp")
 
         // 1) Wait for the connection to become ready (or fail). A port that
         // drops the SYN (a firewall) never fails on its own, and cancelling the

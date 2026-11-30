@@ -201,7 +201,7 @@ def playstation_diagnosis(probe, permission_denied=False):
 
 def log_entries(last="10m", start=None):
     args = ["/usr/bin/log", "show", "--style", "ndjson", "--info",
-            "--predicate", 'subsystem == "io.ugfugl.Glimmer" OR '
+            "--predicate", 'subsystem == "com.kevinbpatel.shimmer" OR '
             '(process == "Shimmer" AND (eventMessage CONTAINS[c] "Local network prohibited" '
             'OR eventMessage CONTAINS[c] "PolicyDenied"))']
     args += ["--start", start] if start else ["--last", last]

@@ -49,7 +49,7 @@ public final class MacSystemStats {
         let idle: UInt32
     }
 
-    private let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "MacSystemStats")
+    private let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "MacSystemStats")
     private var lastCPUTicks: CPUTicks?
 
     private init() {}

@@ -34,25 +34,25 @@ extension TelemetryRenderer {
         _ builder: inout PromBuilder, _ audio: AudioSnapshot,
         _ extras: TelemetrySnapshot.Extras
     ) {
-        builder.emitCounter("glimmer_audio_packets_total",
+        builder.emitCounter("shimmer_audio_packets_total",
                             "Audio data packets accepted into the queue.", audio.packetsTotal)
-        builder.emitCounter("glimmer_audio_packets_lost_total",
+        builder.emitCounter("shimmer_audio_packets_lost_total",
                             "Audio packets lost AND unrecovered by FEC (audible gaps).",
                             audio.packetsLostTotal)
-        builder.emitCounter("glimmer_audio_fec_recovered_total",
+        builder.emitCounter("shimmer_audio_fec_recovered_total",
                             "Audio packets recovered by Reed-Solomon FEC.", audio.fecRecoveredTotal)
-        builder.emitCounter("glimmer_audio_fec_mismatch_total",
+        builder.emitCounter("shimmer_audio_fec_mismatch_total",
                             "Audio FEC blocks dropped on a parity/data block-size mismatch.",
                             extras.audioFecMismatchTotal)
-        builder.emitCounter("glimmer_audio_receive_failed_total",
+        builder.emitCounter("shimmer_audio_receive_failed_total",
                             "Audio receive-start failures (session came up video-only - "
                             + "startReceive() threw).",
                             extras.audioReceiveFailedTotal)
-        builder.emit("glimmer_audio_packets_per_second",
+        builder.emit("shimmer_audio_packets_per_second",
                      "Audio data packets accepted per second.", audio.packetsPerSecond)
-        builder.emit("glimmer_audio_loss_rate",
+        builder.emit("shimmer_audio_loss_rate",
                      "Unrecovered audio-loss rate this window (lost/expected).", audio.lossRate)
-        builder.emit("glimmer_audio_fec_recovery_rate",
+        builder.emit("shimmer_audio_fec_recovery_rate",
                      "Audio FEC-recovery rate this window (recovered/(recovered+accepted)).",
                      audio.fecRecoveryRate)
     }
@@ -65,42 +65,42 @@ extension TelemetryRenderer {
         _ builder: inout PromBuilder, _ audio: AudioSnapshot,
         _ extras: TelemetrySnapshot.Extras
     ) {
-        builder.emit("glimmer_audio_engine_running",
+        builder.emit("shimmer_audio_engine_running",
                      "AVAudioEngine running (1 = up). 0 with packets still flowing is the "
                      + "post-reconnect playout-dead signature (the isShutdown-latch fix).",
                      audio.engineRunning.map { $0 ? 1.0 : 0.0 })
-        builder.emit("glimmer_audio_buffer_fill_ms",
+        builder.emit("shimmer_audio_buffer_fill_ms",
                      "Decoded audio buffered ahead of the playhead, ms (output buffer level).",
                      audio.bufferFillMs)
-        builder.emit("glimmer_audio_buffer_fill_min_ms",
+        builder.emit("shimmer_audio_buffer_fill_min_ms",
                      "Windowed MIN buffer fill this scrape, ms (the trough that precedes an under-run; reset-on-read).",
                      audio.bufferFillMinMs)
-        builder.emit("glimmer_audio_playout_target_ms",
+        builder.emit("shimmer_audio_playout_target_ms",
                      "Adaptive playout target the buffer fill is steered toward, ms - fill vs "
                      + "target is the cushion judge (base 30 / cap 150 / ceiling 190).",
                      extras.audioPlayoutTargetMs)
-        builder.emitCounter("glimmer_audio_underrun_total",
+        builder.emitCounter("shimmer_audio_underrun_total",
                             "Audio output under-runs (player drained → audible gap).",
                             audio.underrunTotal)
-        builder.emitCounter("glimmer_audio_overrun_total",
+        builder.emitCounter("shimmer_audio_overrun_total",
                             "Audio output over-runs (decoded buffer dropped - backlog over the ceiling backstop).",
                             audio.overrunTotal)
-        builder.emitCounter("glimmer_audio_trim_total",
+        builder.emitCounter("shimmer_audio_trim_total",
                             "Designed audio playout-backlog trims (5ms chops back to the playout target).",
                             extras.audioTrimTotal)
-        builder.emit("glimmer_audio_trims_per_second",
+        builder.emit("shimmer_audio_trims_per_second",
                      "Audio playout trims per second (bursty at genuine post-gap rebuilds).",
                      extras.audioTrimsPerSecond)
-        builder.emitCounter("glimmer_audio_reprime_total",
+        builder.emitCounter("shimmer_audio_reprime_total",
                             "Playout re-primes (pre-roll re-arm edges after a full drain; the cushion "
                             + "rebuilds via the post-gap catch-up clump, no wall-time pause).",
                             audio.rePrimeTotal)
-        builder.emit("glimmer_audio_underruns_per_second",
+        builder.emit("shimmer_audio_underruns_per_second",
                      "Audio output under-runs per second (audible-glitch rate).",
                      audio.underrunsPerSecond)
-        builder.emit("glimmer_audio_overruns_per_second",
+        builder.emit("shimmer_audio_overruns_per_second",
                      "Audio output over-runs per second.", audio.overrunsPerSecond)
-        builder.emit("glimmer_audio_clock_drift_ms",
+        builder.emit("shimmer_audio_clock_drift_ms",
                      "Playout slip vs wall clock with the standing buffer cushion SUBTRACTED, ms "
                      + "signed (wall_elapsed − media_played − buffer_fill; + behind, − ahead): a "
                      + "constant cushion reads ~0, only a drift TREND shows. Cushion-relative "
@@ -122,42 +122,42 @@ extension TelemetryRenderer {
         // head minus buffer fill), pair-anchored. Derived ONCE per tick in
         // capture() and carried on `extras` - reading the same value the NDJSON
         // form does, so the two wire forms can never disagree for one tick.
-        builder.emit("glimmer_av_skew_ms",
+        builder.emit("shimmer_av_skew_ms",
                      "Cross-stream A/V skew, ms signed (+ = audio late/behind video; pair-anchored "
                      + "host-RTP positions). CUSHION-INCLUSIVE: its magnitude is dominated by the "
                      + "playout cushion, NOT sync error - a cushion-inclusive diagnostic. For the "
-                     + "true host↔Mac sync error use glimmer_av_clock_skew_ms below.",
+                     + "true host↔Mac sync error use shimmer_av_clock_skew_ms below.",
                      extras.avSkewMs)
         // Cushion-subtracted true clock skew from the SAME derive: the genuine
         // host↔Mac clock offset without the deliberate playout cushion baked in.
-        builder.emit("glimmer_av_clock_skew_ms",
+        builder.emit("shimmer_av_clock_skew_ms",
                      "Cross-stream A/V clock skew, ms signed, with the deliberate audio playout "
                      + "cushion SUBTRACTED (+ = audio clock behind video). The host↔Mac clock "
                      + "offset the drift resampler corrects, vs the cushion-inflated av_skew_ms.",
                      extras.avClockSkewMs)
-        builder.emitCounter("glimmer_av_skew_rebase_total",
+        builder.emitCounter("shimmer_av_skew_rebase_total",
                             "A/V-skew pair re-anchors after the first (stale stream or RTP "
                             + "discontinuity) - each one steps the skew baseline.",
                             extras.avSkewRebaseTotal)
-        builder.emit("glimmer_audio_resampler_ppm",
+        builder.emit("shimmer_audio_resampler_ppm",
                      "Drift resampler applied rate offset, ppm signed (varispeed rate − 1): "
                      + "0 = disengaged, ~the steady host↔Mac clock offset (tens of ppm) when "
                      + "converged. The loop steering buffer fill - the direct view of the "
                      + "corrector vs the video-side-noisy av_skew.",
                      audio.resamplerPpm)
         let cushionFloorMs = AudioCushionTelemetry.shared.floorMs
-        builder.emit("glimmer_audio_cushion_floor_ms",
+        builder.emit("shimmer_audio_cushion_floor_ms",
                      "Learned audio cushion LOSS FLOOR, ms (EWMA of the target at each under-run; "
                      + "decay never steps below floor + one step). Absent until learned.",
                      cushionFloorMs > 0 ? cushionFloorMs : nil)
         let cushionSeedMs = AudioCushionTelemetry.shared.seedMs
-        builder.emit("glimmer_audio_cushion_seed_ms",
+        builder.emit("shimmer_audio_cushion_seed_ms",
                      "Audio cushion COLD-START seed target, ms (the t=0 playout cushion chosen "
                      + "before the grow ratchet runs). Jitter-aware on a fresh no-memory link: "
                      + "max(base, ceil(2*smoothedJitter)+10) clamped to cap; a clean/wired link "
                      + "reads the 30ms base. Per-host memory, when present, seeds this directly.",
                      cushionSeedMs > 0 ? cushionSeedMs : nil)
-        builder.emit("glimmer_audio_first_packet_ms",
+        builder.emit("shimmer_audio_first_packet_ms",
                      "Time from stream start to first decoded audio, ms (cold-start metric).",
                      audio.firstPacketMs)
     }

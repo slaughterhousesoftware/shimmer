@@ -69,7 +69,7 @@ final class VideoRtpReceiver: VideoDepacketizerDelegate, @unchecked Sendable {
     /// under load, which let the kernel socket buffer back up and serviced
     /// frames in bursts.
     private let recvQueue = DispatchQueue(
-        label: "io.ugfugl.Glimmer.videortp", qos: .userInteractive)
+        label: "com.kevinbpatel.shimmer.videortp", qos: .userInteractive)
     /// Unconnected bound UDP socket fd: bind to a wildcard ephemeral local port,
     /// receive from the resolved PC on any source port. A connected socket would
     /// drop video that Sunshine sources from a port != videoPort.
@@ -319,7 +319,7 @@ final class VideoRtpReceiver: VideoDepacketizerDelegate, @unchecked Sendable {
             // testing; dispatch labels are not pthread names).
             // Cleared at loop exit so the borrowed worker returns to the pool
             // anonymous instead of mislabeling later unrelated work.
-            pthread_setname_np("Glimmer.videoRecv")
+            pthread_setname_np("Shimmer.videoRecv")
             defer { pthread_setname_np("") }
             // This loop owns the socket from here: close it once the loop is done.
             defer { self?.closeSocket() }
@@ -454,7 +454,7 @@ final class VideoRtpReceiver: VideoDepacketizerDelegate, @unchecked Sendable {
                 Thread.sleep(forTimeInterval: UdpPinger.steadyPingIntervalSeconds)
             }
         }
-        thread.name = "Glimmer.videoPing"
+        thread.name = "Shimmer.videoPing"
         thread.qualityOfService = .userInitiated
         pingThread = thread
         thread.start()

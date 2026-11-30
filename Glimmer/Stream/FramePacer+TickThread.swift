@@ -149,7 +149,7 @@ final class PacerTickThread: @unchecked Sendable {
             // in stop() can confirm the high-QoS thread actually unwound.
             exitSignal.signal()
         }
-        tickThread.name = "Glimmer.pacerTick"
+        tickThread.name = "Shimmer.pacerTick"
         tickThread.qualityOfService = .userInteractive
         lock.lock()
         thread = tickThread

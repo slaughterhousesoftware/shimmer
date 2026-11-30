@@ -46,7 +46,7 @@ final class TelemetryCounters: @unchecked Sendable {
     // The `Counter` type - one os_unfair_lock-guarded monotonic UInt64, the
     // building block of every total below - is in TelemetryCounters+Types.swift.
 
-    // ---- Event counters (exposed as glimmer_*_total) ----
+    // ---- Event counters (exposed as shimmer_*_total) ----
     let rfiTotal = Counter()
     let idrRequestedTotal = Counter()
     let backlogOverflowTotal = Counter()
@@ -149,7 +149,7 @@ final class TelemetryCounters: @unchecked Sendable {
 
     /// "That felt bad" bookmark markers (signal 4): incremented each time the user
     /// presses the client-only bookmark chord during a stream to flag jank. The
-    /// exporter surfaces this as `glimmer_bookmark_total`; an `increase()`
+    /// exporter surfaces this as `shimmer_bookmark_total`; an `increase()`
     /// over a short window marks the exact instant the user felt the hitch, so a
     /// review jumps straight to it instead of scrubbing the whole capture. The
     /// chord ALSO writes an explicit event line into the NDJSON + the Diag log

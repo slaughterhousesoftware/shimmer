@@ -285,7 +285,7 @@ public actor NetworkClient {
     /// Stable per-install identity, also used to keep concurrent Macs' pairing sessions separate.
     var clientUniqueID: String?
 
-    let log = Logger(subsystem: "io.ugfugl.Glimmer",
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer",
                              category: "Stream.Network")
 
     typealias Identity = @Sendable () async throws -> (certPEM: String, keyPEM: String, uniqueID: String)

@@ -41,8 +41,8 @@ enum ControlTransport {
 
     typealias Get = @Sendable (String, Int, String, String, Bool, TLSCredential, TimeInterval) async throws -> Response
 
-    private static let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Network.TLS")
-    private static let ioQueue = DispatchQueue(label: "io.ugfugl.Glimmer.control", attributes: .concurrent)
+    private static let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Network.TLS")
+    private static let ioQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.control", attributes: .concurrent)
 
     /// Perform one HTTP/1.1 GET. `tls == false` is plain HTTP (the unpaired probe
     /// path - no cert, no pin); `tls == true` presents the client cert and pins.

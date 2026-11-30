@@ -28,7 +28,7 @@ import os
 /// confined to `flushQueue`.
 final class FrameTraceWriter: @unchecked Sendable {
 
-    private let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Telemetry")
+    private let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Telemetry")
 
     /// Drain cadence. 250ms batches plenty of frames (15 at 60fps, 60 at 240fps)
     /// into one write while keeping the on-disk trace within a quarter-second of
@@ -50,7 +50,7 @@ final class FrameTraceWriter: @unchecked Sendable {
     private static let maxFileBytes: UInt64 = 96 * 1024 * 1024
     private static let maxTraceFiles = 4
 
-    private let flushQueue = DispatchQueue(label: "io.ugfugl.Glimmer.telemetry.frames", qos: .utility)
+    private let flushQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.telemetry.frames", qos: .utility)
     private var fileHandle: FileHandle?
     private var flushTimer: DispatchSourceTimer?
     /// Rollover state (flushQueue-confined): the Logs dir + this session's ISO

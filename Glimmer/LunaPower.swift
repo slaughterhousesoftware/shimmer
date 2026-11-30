@@ -87,7 +87,7 @@ final class LunaRunHandle: @unchecked Sendable {
 final class LunaPower {
     static let shared = LunaPower()
     @ObservationIgnored private let log = Logger(
-        subsystem: "io.ugfugl.Glimmer", category: "LunaPower")
+        subsystem: "com.kevinbpatel.shimmer", category: "LunaPower")
 
     /// One permission-scoped UpSnap device from `luna devices --json`.
     struct Device: Decodable, Sendable {

@@ -87,7 +87,7 @@ final class TelemetryExporter: @unchecked Sendable {
     static let connectionDeadlineSeconds: TimeInterval = 10
     // Module-internal (not private) so the write-out sinks in
     // TelemetryExporter+Sinks.swift log through the same category.
-    let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.Telemetry")
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.Telemetry")
 
     /// LAN-bind opt-in, resolved ONCE at construction (the TelemetryGate
     /// read-at-session-start discipline - no mid-session bind tearing).
@@ -131,7 +131,7 @@ final class TelemetryExporter: @unchecked Sendable {
 
     /// Single serial queue: capture, listener-connection handling, file append.
     /// Everything mutable is confined here so no extra locks are needed.
-    let workQueue = DispatchQueue(label: "io.ugfugl.Glimmer.telemetry", qos: .utility)
+    let workQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.telemetry", qos: .utility)
 
     private var listener: NWListener?
     /// Accepted `/metrics` connections still alive, so the per-connection
@@ -327,16 +327,16 @@ final class TelemetryExporter: @unchecked Sendable {
     // MARK: - C2 Logs-directory sweep
 
     /// Total-byte budget for `~/Library/Logs/Shimmer` after a sweep. Once the
-    /// dir exceeds this, the OLDEST Glimmer log files are pruned (newest kept)
+    /// dir exceeds this, the OLDEST Shimmer log files are pruned (newest kept)
     /// until it fits. 300MB holds many sessions of NDJSON + the size-capped
     /// per-frame trace tails while bounding unbounded growth.
     private static let logsByteBudget: UInt64 = 300 * 1024 * 1024
-    /// Age limit (seconds): a Glimmer log file older than this is pruned
+    /// Age limit (seconds): a Shimmer log file older than this is pruned
     /// regardless of the byte budget. 14 days.
     private static let logsMaxAgeSeconds: TimeInterval = 14 * 24 * 3600
 
-    /// Prune the Glimmer Logs dir to the age limit + the byte budget, newest
-    /// kept. Touches ONLY our own log files (`telemetry-*` / `glimmer-*` - the
+    /// Prune the Shimmer Logs dir to the age limit + the byte budget, newest
+    /// kept. Touches ONLY our own log files (`telemetry-*` / `shimmer-*`, plus pre-1.0.2 `glimmer-*` - the
     /// NDJSON, per-frame trace, session report, and Diag log families) so it can
     /// never remove anything else in the dir. Best-effort: any error per file is
     /// swallowed (a failed prune must never break telemetry bring-up). On the
@@ -349,7 +349,8 @@ final class TelemetryExporter: @unchecked Sendable {
         // Our own log families only - never delete a foreign file.
         let ours = entries.filter { url in
             let name = url.lastPathComponent
-            return name.hasPrefix("telemetry-") || name.hasPrefix("glimmer-")
+            return name.hasPrefix("telemetry-") || name.hasPrefix("shimmer-")
+                || name.hasPrefix("glimmer-")  // diag logs written before 1.0.2
         }
         struct Entry { let url: URL; let modified: Date; let size: UInt64 }
         var files: [Entry] = []

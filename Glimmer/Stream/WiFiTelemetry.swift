@@ -29,7 +29,7 @@
 //
 //  WIRED HANDLING: on Ethernet (or any host with no associated Wi-Fi interface)
 //  there is no radio to report, so we emit a clear `wired`/`unassociated` STATE
-//  (an enum the renderer turns into a single `glimmer_wifi_link_state` gauge + a
+//  (an enum the renderer turns into a single `shimmer_wifi_link_state` gauge + a
 //  `link="wired"` label) and omit the RSSI/rate/noise gauges entirely - an absent
 //  signal series is the honest representation of "there is no radio here", and the
 //  state gauge means a dashboard can still distinguish "wired" from "telemetry
@@ -53,7 +53,7 @@ import Darwin
 struct WiFiSnapshot: Sendable {
 
     /// Why the radio fields may be absent - turned into a single
-    /// `glimmer_wifi_link_state` gauge (ordinal) + a `link` label so a dashboard
+    /// `shimmer_wifi_link_state` gauge (ordinal) + a `link` label so a dashboard
     /// can tell "wired" apart from "telemetry never sampled". NOTE this is the
     /// ASSOCIATION state of the default Wi-Fi interface, NOT the stream route -
     /// `associated` on a docked laptop streaming over Ethernet is truthful
@@ -230,7 +230,7 @@ final class StreamRouteProbe: @unchecked Sendable {
 
     /// Re-probes + the path monitor run here; `current()` reads the lock-guarded
     /// snapshot from the exporter queue, so no probe ever blocks a capture tick.
-    private let queue = DispatchQueue(label: "io.ugfugl.Glimmer.telemetry.route", qos: .utility)
+    private let queue = DispatchQueue(label: "com.kevinbpatel.shimmer.telemetry.route", qos: .utility)
     private var monitor: NWPathMonitor?
     private let stateLock = NSLock()
     private var snapshot = StreamRouteSnapshot()

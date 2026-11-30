@@ -207,7 +207,7 @@ extension NativeBackend {
             enet?.runControlLoopSync()
         }
         controlThread.qualityOfService = .userInteractive
-        controlThread.name = "Glimmer.enetControl"
+        controlThread.name = "Shimmer.enetControl"
         controlThread.start()
     }
 

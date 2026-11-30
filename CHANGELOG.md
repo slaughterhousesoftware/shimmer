@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Diagnostics
+- Shimmer's own identifiers no longer reuse glimmer's. Unified logging and
+  signposts use the subsystem `com.kevinbpatel.shimmer` (was
+  `io.ugfugl.Glimmer`), as do dispatch queue labels; thread names start with
+  `Shimmer.`; the diagnostic log in `~/Library/Logs/Shimmer` is
+  `shimmer-<timestamp>.log`; and telemetry metrics are prefixed `shimmer_`
+  (was `glimmer_`), with the session report's schema now
+  `shimmer.session_report.v1`. Old `glimmer-*.log` files are still pruned.
+- The login helper's copyright credits Shimmer as well as glimmer.
+
 ## 1.0.1 - 2026-11-19
 
 Fixes to first-time setup and the Servers list.

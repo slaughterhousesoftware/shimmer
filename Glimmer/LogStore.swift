@@ -87,7 +87,7 @@ final class LogStore: @unchecked Sendable {
         // Mirror to os_log so Console / `log stream` / `shimmerctl logs` still see
         // everything live. Private values are already "<private>" here, so .public
         // keeps the wording greppable.
-        let logger = Logger(subsystem: "io.ugfugl.Glimmer", category: category)
+        let logger = Logger(subsystem: "com.kevinbpatel.shimmer", category: category)
         switch level {
         case .debug: logger.debug("\(redacted, privacy: .public)")
         case .info: logger.info("\(redacted, privacy: .public)")
@@ -286,8 +286,8 @@ final class SessionLogFileSink: @unchecked Sendable {
     /// the right thing to lose) and is logged once.
     private static let maxPendingLines = 10_000
 
-    private let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Diag.FileSink")
-    private let flushQueue = DispatchQueue(label: "io.ugfugl.Glimmer.diag.filesink", qos: .utility)
+    private let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Diag.FileSink")
+    private let flushQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.diag.filesink", qos: .utility)
     private var fileHandle: FileHandle?
     private var flushTimer: DispatchSourceTimer?
 
@@ -327,12 +327,12 @@ final class SessionLogFileSink: @unchecked Sendable {
                 return
             }
             // ISO8601 with ':' is filename-legal on APFS; same stamp shape as the
-            // telemetry NDJSON files, so a `glimmer-<stamp>.log` sorts next to its
+            // telemetry NDJSON files, so a `shimmer-<stamp>.log` sorts next to its
             // `telemetry-<stamp>.ndjson` siblings.
             let iso = ISO8601DateFormatter()
             iso.formatOptions = [.withInternetDateTime]
             let stamp = iso.string(from: Date())
-            let url = dir.appendingPathComponent("glimmer-\(stamp).log")
+            let url = dir.appendingPathComponent("shimmer-\(stamp).log")
             FileManager.default.createFile(atPath: url.path, contents: nil)
             do {
                 self.fileHandle = try FileHandle(forWritingTo: url)

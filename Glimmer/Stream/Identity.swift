@@ -190,7 +190,7 @@ public actor IdentityManager {
 
     var cached: Identity?
 
-    let log = Logger(subsystem: "io.ugfugl.Glimmer",
+    let log = Logger(subsystem: "com.kevinbpatel.shimmer",
                              category: "Stream.Identity")
 
     private init() {}

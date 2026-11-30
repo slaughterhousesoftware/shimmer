@@ -31,7 +31,7 @@ extension RtpAudioReceiver {
         recvQueue.async { [weak self] in
             // Session-long owned loop: name it so the per-thread CPU telemetry
             // resolves it (cleared at exit; same medicine as the video loop).
-            pthread_setname_np("Glimmer.audioRecv")
+            pthread_setname_np("Shimmer.audioRecv")
             defer { pthread_setname_np("") }
             var buf = [UInt8](repeating: 0, count: bufSize)
             var source = sockaddr_storage()

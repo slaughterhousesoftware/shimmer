@@ -26,11 +26,11 @@ Both targets drop a `.trace` into `~/Library/Developer/Xcode/Instruments/`.
 Double-click to open in Instruments.
 
 After opening, drag the **os_signpost** track into view and filter by subsystem
-`io.ugfugl.Glimmer` (capital G).
+`com.kevinbpatel.shimmer`.
 
 ## Unified log
 
-The app logs under one subsystem: **`io.ugfugl.Glimmer`**. Per-file categories
+The app logs under one subsystem: **`com.kevinbpatel.shimmer`**. Per-file categories
 partition the output. The full list (grep `Logger(subsystem:` to verify):
 
 | Category               | File                                                                              |
@@ -71,7 +71,7 @@ separate axis - see `Glimmer/Stream/Signposts.swift`):
 ### Stream-session lifecycle
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND (category == "Stream.Session" OR category == "Stream.VideoDecoder")' \
     --last 5m
 ```
@@ -79,7 +79,7 @@ log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
 ### HDR pipeline
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND category == "Stream.VideoDecoder" \
     AND eventMessage CONTAINS "HDR"' \
     --last 5m
@@ -88,7 +88,7 @@ log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
 ### Frame drops + backpressure
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND (eventMessage CONTAINS "drop" \
          OR eventMessage CONTAINS "FAILED" \
          OR eventMessage CONTAINS "IDR")' \
@@ -98,7 +98,7 @@ log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
 ### Network handshake + pairing
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND (category == "Stream.Network" \
          OR category == "Stream.Network.TLS" \
          OR category == "Stream.Pairing")' \
@@ -108,7 +108,7 @@ log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
 ### Input forwarding
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND category == "Stream.Input"' \
     --last 1m
 ```
@@ -116,14 +116,14 @@ log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
 ### Identity
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND category == "Stream.Identity"' \
     --last 24h
 ```
 
 ## OSSignpost instrumentation
 
-Hot paths have OSSignpost intervals + events. Subsystem is `io.ugfugl.Glimmer`;
+Hot paths have OSSignpost intervals + events. Subsystem is `com.kevinbpatel.shimmer`;
 categories partition by area.
 
 | Category         | Intervals                        | Events                                                                               | Wired in                                      |
@@ -213,7 +213,7 @@ The `ConnectFlow` interval (category **Stream.Network**) gives you the total:
 per-stage events, so for the breakdown read the log instead:
 
 ```sh
-log show --predicate 'subsystem == "io.ugfugl.Glimmer" \
+log show --predicate 'subsystem == "com.kevinbpatel.shimmer" \
     AND category == "Stream.Session"' --last 5m
 ```
 
@@ -253,7 +253,7 @@ When enabled, a stream writes to `~/Library/Logs/Glimmer/`:
 - `telemetry-<timestamp>.ndjson` - per-second stream metrics;
 - `telemetry-session-<timestamp>.json` - a one-shot session scorecard;
 - `telemetry-frames-<timestamp>.ndjson` - the per-frame trace, segmented;
-- `glimmer-<timestamp>.log` - a richer per-session diagnostic log, with PC names,
+- `shimmer-<timestamp>.log` - a richer per-session diagnostic log, with PC names,
   addresses and error text shown as `<private>`.
 
 The exporter also serves the per-second metrics on a local Prometheus endpoint,
@@ -380,13 +380,13 @@ builds Release and copies the freshly-signed bundle to
 
   ```sh
   sudo log config --mode "level:debug" \
-      --subsystem io.ugfugl.Glimmer
+      --subsystem com.kevinbpatel.shimmer
   ```
 
   Reset when done:
 
   ```sh
-  sudo log config --reset --subsystem io.ugfugl.Glimmer
+  sudo log config --reset --subsystem com.kevinbpatel.shimmer
   ```
 
 - **Signpost cost is real but tiny.** `OSSignposter` calls are ~5 ns when not

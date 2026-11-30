@@ -53,7 +53,7 @@ struct SessionReport {
     /// discipline as the NDJSON renderer). One file, one glance.
     func renderJSON() -> String {
         var top: [String] = []
-        top.append("\"schema\":\"glimmer.session_report.v1\"")
+        top.append("\"schema\":\"shimmer.session_report.v1\"")
         top.append("\"session\":\"\(sessionId)\"")
         top.append("\"client\":\"\(client)\"")
         top.append("\"host\":\"\(host)\"")

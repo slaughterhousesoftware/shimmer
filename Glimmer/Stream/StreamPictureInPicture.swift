@@ -33,7 +33,7 @@ import os
 
 @MainActor
 public final class StreamPictureInPicture: NSObject {
-    private let log = Logger(subsystem: "io.ugfugl.Glimmer", category: "Stream.PiP")
+    private let log = Logger(subsystem: "com.kevinbpatel.shimmer", category: "Stream.PiP")
 
     private var controller: AVPictureInPictureController?
     private var contentSource: AVPictureInPictureController.ContentSource?

@@ -22,8 +22,8 @@ struct TelemetryGaugeRenderTests {
             lines.first { $0.hasPrefix(name + "{") || $0.hasPrefix(name + " ") }?
                 .split(separator: " ").last.map(String.init)
         }
-        #expect(value("glimmer_present_on_time_frames") == "4321")
-        #expect(value("glimmer_present_late_frames") == "1234")
-        #expect(value("glimmer_process_phys_footprint_bytes") == "987654321")
+        #expect(value("shimmer_present_on_time_frames") == "4321")
+        #expect(value("shimmer_present_late_frames") == "1234")
+        #expect(value("shimmer_process_phys_footprint_bytes") == "987654321")
     }
 }

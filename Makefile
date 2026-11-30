@@ -656,7 +656,7 @@ profile: install
 # the trace opens in Instruments:
 #
 #   1. Drag the "os_signpost" track into view.
-#   2. Filter by subsystem `io.ugfugl.Glimmer`.
+#   2. Filter by subsystem `com.kevinbpatel.shimmer`.
 #   3. Examine DecodeFrame interval p50/p99 (target: <8ms p99 at 4K60).
 #
 # See docs/PROFILING.md for the full playbook.

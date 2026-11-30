@@ -37,7 +37,7 @@ final class AppArtworkStore {
     }
 
     @ObservationIgnored private let log = Logger(
-        subsystem: "io.ugfugl.Glimmer", category: "Artwork")
+        subsystem: "com.kevinbpatel.shimmer", category: "Artwork")
 
     private var states: [String: State] = [:]
 

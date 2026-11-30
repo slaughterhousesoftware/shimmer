@@ -104,7 +104,7 @@ final class EnvSignalController: @unchecked Sendable {
     // MARK: - Session feed (StreamSession's 2 s present-metric tick)
 
     /// Serial home of the evidence state: every fold runs here, whatever thread posts it.
-    let feedQueue = DispatchQueue(label: "io.ugfugl.Glimmer.envsignal", qos: .utility)
+    let feedQueue = DispatchQueue(label: "com.kevinbpatel.shimmer.envsignal", qos: .utility)
     /// Radio sampler for the feed; touched on `feedQueue` only.
     let radio = WiFiTelemetry()
     /// The session's stream-route probe, nil between sessions (lock-guarded slot). The

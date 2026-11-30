@@ -108,8 +108,8 @@ struct MoonlightQtIdentityImportTests {
     /// name per run would litter ~/Library/Preferences a file at a time. One
     /// stable name per test also keeps the two tests off each other's domain
     /// when the suite runs in parallel.
-    private static let copyDomain = "io.ugfugl.Glimmer.tests.moonlightqt-copy"
-    private static let skipDomain = "io.ugfugl.Glimmer.tests.moonlightqt-skip"
+    private static let copyDomain = "com.kevinbpatel.shimmer.tests.moonlightqt-copy"
+    private static let skipDomain = "com.kevinbpatel.shimmer.tests.moonlightqt-skip"
 
     @Test func importCopiesAndLeavesTheSourceSuiteUntouched() throws {
         let domain = Self.copyDomain

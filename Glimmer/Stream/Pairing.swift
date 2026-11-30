@@ -26,7 +26,7 @@ public actor PairingClient {
     private let network: NetworkClient
     private var server: ServerInfo
 
-    private let log = Logger(subsystem: "io.ugfugl.Glimmer",
+    private let log = Logger(subsystem: "com.kevinbpatel.shimmer",
                              category: "Stream.Pairing")
 
     // MARK: Init
